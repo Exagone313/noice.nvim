@@ -173,6 +173,18 @@ function NotifyView:_notify(msg)
 end
 
 function NotifyView:show()
+  if
+    self.win
+    and vim.api.nvim_win_is_valid(self.win)
+    and vim.api.nvim_win_get_tabpage(self.win) ~= vim.api.nvim_get_current_tabpage()
+  then
+    self.notif = nil
+    self.win = nil
+    for _, m in ipairs(self._messages) do
+      m.opts.notify_id = nil
+    end
+  end
+
   ---@type NotifyMsg[]
   local todo = {}
 
